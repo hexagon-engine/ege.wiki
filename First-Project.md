@@ -6,21 +6,15 @@ Use "gui;resources;syswindow;sysevent;loop;profiler" as dependent modules.
 
 Add a new file (main.cpp or something) to `src` folder.
 
-## Base Code
-The code that every program must have, is an `int main()` function:
-
-	int main(int argc, char* argv[])
-	{
-		return 0;
-	}
-
 ## Creating your first blank window
 
 To create window, you must place this code in your main file:
 
+	// includes
 	#include <ege/gui/GUIGameLoop.h>
 	#include <ege/syswindow/SystemWindow.h>
 
+	// main function
 	int main(int argc, char* argv[])
 	{
 		EGE::GUIGameLoop gameLoop;
