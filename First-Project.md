@@ -108,3 +108,5 @@ int main(int argc, char* argv[])
 }
 ```
 We end up with the following result:
+TODO: image
+(The cyan frame is for debug purposes only and will be removed in next releases).
