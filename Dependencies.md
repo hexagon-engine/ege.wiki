@@ -14,3 +14,5 @@
 * `resources` - debug, sfml
 * `scene` - controller, gfx, gpo, gui
 * `util` - main
+
+For example, if you want to link `egeNetwork` and `scene`, you must also link `controller`, `loop`, `debug`, `gpo`, `main`, `gui`, `asyncLoop`, `event`, `profiler`, `resources`, `debug`, `network`, `gfx`, `sfml`, `gpo` and `util`.
