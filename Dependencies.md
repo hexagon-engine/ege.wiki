@@ -1,5 +1,3 @@
-# Module dependencies
-
 * `asyncLoop` - debug, loop, sfml
 * `controller` - loop, scene
 * `debug` - profiler, util
