@@ -11,7 +11,8 @@
 * `loop` - util
 * `network` - debug, loop, sfml
 * `resources` - debug, sfml
-* `scene` - controller, gfx, gpo, gui
+* `scene` - controller, gfx, gpo, gui, tilemap
+* `tilemap` - util
 * `util` - main
 
-For example, if you want to link `egeNetwork` and `scene`, you must also link `controller`, `loop`, `main`, `gui`, `asyncLoop`, `event`, `resources`, `debug`, `network`, `gfx`, `sfml`, `gpo` and `util`.
+For example, if you want to link `egeNetwork` and `scene`, you must also link `controller`, `loop`, `main`, `gui`, `tilemap`, `asyncLoop`, `event`, `resources`, `debug`, `network`, `gfx`, `sfml`, `gpo` and `util`.
