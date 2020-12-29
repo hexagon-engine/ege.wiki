@@ -1,7 +1,7 @@
 In this tutorial you will find out how to create your first project in bare EGE library.
 
 ## Setup
-First you must to do is create a project folder following [this tutorial](https://github.com/hexagon-engine/ege/blob/master/README.md).
+First you must to do is create a project folder following [this tutorial](https://github.com/hexagon-engine/ege/blob/master/README.md#build).
 Use `ege-scene;ege-geometry;ege-game;ege-gui;ege-gfx;ege-asyncLoop;ege-resources;ege-event;ege-sfml;ege-loop;ege-debug;ege-util;ege-main` as dependent modules. (See [dependencies](https://github.com/hexagon-engine/ege/wiki/Dependencies/))
 
 Add a new file (main.cpp or something) to `src` folder.
