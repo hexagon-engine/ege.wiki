@@ -11,9 +11,8 @@ Add a new file (main.cpp or something) to `src` folder.
 To create window, place this code in your main file:
 
 ```c++
-#include <ege/event/SystemWindow.h>
-#include <ege/gui/GUIGameLoop.h>
-#include <ege/gui/GUIScreen.h>
+#include <ege/event.h>
+#include <ege/gui.h>
 #include <ege/util.h>
 
 // main function
@@ -54,13 +53,9 @@ We add a couple of simple widgets to the new GUI we opened previously:
 
 ```c++
 // includes
-#include <ege/event/SystemWindow.h>
-#include <ege/gui/Button.h>
-#include <ege/gui/Label.h>
-#include <ege/gui/GUIGameLoop.h>
-#include <ege/gui/GUIResourceManager.h>
-#include <ege/gui/GUIScreen.h>
-#include <ege/resources/ResourceManager.h>
+#include <ege/event.h>
+#include <ege/gui.h>
+#include <ege/resources.h>
 #include <ege/util.h>
 
 // main function
