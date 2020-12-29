@@ -2,7 +2,7 @@ In this tutorial you will find out how to create your first project in bare EGE 
 
 ## Setup
 First you must to do is create a project folder following [this tutorial](https://github.com/hexagon-engine/ege/blob/master/README.md).
-Use `ege-scene;ege-geometry;ege-game;ege-gui;ege-asyncLoop;ege-resources;ege-event;ege-sfml;ege-loop;ege-profiler;ege-debug;ege-util;ege-main` as dependent modules. (See [dependencies](https://github.com/hexagon-engine/ege/wiki/Dependencies/))
+Use `ege-scene;ege-geometry;ege-game;ege-gui;ege-gfx;ege-asyncLoop;ege-resources;ege-event;ege-sfml;ege-loop;ege-debug;ege-util;ege-main` as dependent modules. (See [dependencies](https://github.com/hexagon-engine/ege/wiki/Dependencies/))
 
 Add a new file (main.cpp or something) to `src` folder.
 
@@ -11,7 +11,6 @@ Add a new file (main.cpp or something) to `src` folder.
 To create window, place this code in your main file:
 
 ```c++
-// includes
 #include <ege/event/SystemWindow.h>
 #include <ege/gui/GUIGameLoop.h>
 #include <ege/gui/GUIScreen.h>
@@ -20,21 +19,22 @@ To create window, place this code in your main file:
 // main function
 int main(int argc, char* argv[])
 {
-  // Create a new instance of Game Loop.
-  EGE::GUIGameLoop gameLoop;
+    // Create a new instance of Game Loop.
+    EGE::GUIGameLoop gameLoop;
 
-  // Open a new window with size 300x300 and title "My First Window"
-  gameLoop.setWindow(make<EGE::SFMLSystemWindow>(sf::VideoMode(300, 300), "My First Window!"));
+    // Open a new window with size 300x300 and title "My First Window"
+    gameLoop.openWindow(sf::VideoMode(300, 300), "My First Window!");
 
-  // Open a new GUI Screen on Game Loop.
-  gameLoop.setCurrentGUIScreen(make<EGE::GUIScreen>(&gameLoop));
+    // Open a new GUI Screen on Game Loop.
+    gameLoop.setCurrentGUIScreen(make<EGE::GUIScreen>(gameLoop));
 
-  // Set background color of window.
-  gameLoop.setBackgroundColor(sf::Color(127, 127, 127));
+    // Set background color of window.
+    gameLoop.setBackgroundColor(sf::Color(127, 127, 127));
 
-  // Run the game.
-  return gameLoop.run();
+    // Run the game.
+    return gameLoop.run();
 }
+
 ```
 
 The first line creates a new *game loop*. The game loop is a structure, which manages game updates like event handling (mouse, keyboard etc.), updating your game logic (moving characters etc.) and rendering game (displaying it on the screen).
@@ -50,63 +50,80 @@ The last line starts the game loop. It performs all tasks, like event handling e
 Because all of the EGE code uses `std` smart pointers, it's required to wrap all pointers in std::*_ptr wrappers from <memory> header.
 
 ## Displaying something in the window
-We will add a simple widget to the new GUI we opened previously:
+We add a couple of simple widgets to the new GUI we opened previously:
 
 ```c++
 // includes
 #include <ege/event/SystemWindow.h>
+#include <ege/gui/Button.h>
 #include <ege/gui/Label.h>
 #include <ege/gui/GUIGameLoop.h>
+#include <ege/gui/GUIResourceManager.h>
 #include <ege/gui/GUIScreen.h>
 #include <ege/resources/ResourceManager.h>
 #include <ege/util.h>
 
-// create resource manager
-class MyResourceManager : public EGE::ResourceManager
-{
-  public:
-    // Reload our ResourceManager.
-    virtual bool reload() override
-    {
-      // Set default font - it's used for widgets.
-      setDefaultFont("font.ttf");
-
-      // Return true to indicate success.
-      return true;
-    }
-};
-
 // main function
 int main(int argc, char* argv[])
 {
-  // Create a new instance of Game Loop.
-  EGE::GUIGameLoop gameLoop;
+    // Create a new instance of Game Loop.
+    EGE::GUIGameLoop gameLoop;
 
-  // Open a new window with size 300x300 and title "My First Window"
-  gameLoop.setWindow(make<EGE::SFMLSystemWindow>(sf::VideoMode(300, 300), "My First Window!"));
+    // Open a new window with size 300x300 and title "My First Window"
+    gameLoop.openWindow(sf::VideoMode(300, 300), "My First Window!");
 
-  // Assign a ResourceManager to loop. It will be automatically loaded at startup.
-  gameLoop.setResourceManager(make<MyResourceManager>());
+    // Create a default GUIResourceManager.
+    auto resourceManager = make<EGE::GUIResourceManager>();
 
-  // Create a new GUI Screen.
-  auto guiScreen = make<EGE::GUIScreen>(&gameLoop);
+    // Set default font that will be used by widgets. It will be
+    // automatically loaded by engine!
+    resourceManager->registerDefaultFont("font.ttf");
 
-  // Create a label.
-  auto label = make<EGE::Label>(this);
-  label->setString("Hello world");
-  label->setPosition(EGE::Vec2d(10.f, 10.f));
-  guiScreen->addWidget(label);
+    // Assign that ResourceManager to game loop.
+    gameLoop.setResourceManager(resourceManager);
 
-  // Open a new GUI Screen on Game Loop.
-  gameLoop.setCurrentGUIScreen(guiScreen);
+    // Create a new GUI Screen.
+    auto guiScreen = make<EGE::GUIScreen>(gameLoop);
 
-  // Set background color of window.
-  gameLoop.setBackgroundColor(sf::Color(127, 127, 127));
+    // Create a label.
+    auto label = make<EGE::Label>(*guiScreen);
+    label->setString("Hello world!");
+    label->setPosition({10.0, 10.0});
+    guiScreen->addWidget(label);
 
-  // Run the game.
-  return gameLoop.run();
+    // Create a button that will close the app.
+    auto button = make<EGE::Button>(*guiScreen);
+    button->setLabel("Close");
+    button->setSize({100.0, 40.0});
+    button->setPosition({10.0, 50.0});
+    button->setCallback([&gameLoop]() {
+        gameLoop.exit();
+    });
+    guiScreen->addWidget(button);
+
+    // Open a new GUI Screen on Game Loop.
+    gameLoop.setCurrentGUIScreen(guiScreen);
+
+    // Set background color of window.
+    gameLoop.setBackgroundColor(sf::Color(127, 127, 127));
+
+    // Run the game.
+    return gameLoop.run();
 }
+
+
 ```
 We end up with the following result:
 TODO: image
-(The cyan frame is for debug purposes only and will be removed in next releases).
+
+The main thing we must do is creating a ResourceManager. The default resource manager (`GUIResourceManager`) allows you to specify textures that will be loaded automatically by engine. If you DON'T specify resource manager, the default (empty) resource manager will be used and a proper message will pop up on console. Note that the loader will crash if the font doesn't exist:
+```
+EGE/STDOUT I: GUIResourceManager is loading 0 textures, 0 fonts, 0 cursors and 0 shaders.
+EGE/STDERR E: 0009 EGE/resources: invalid FONT requested: font.ttf
+Failed to load font "res/font.ttf" (failed to create the font face)
+EGE/STDERR E: 0006 EGE/resources: could not load resource: FONT font.ttf
+EGE/STDERR E: 000B EGE/resources: invalid FONT requested to be default: font.ttf
+EGE/STDERR C: 0001 EGE/gui: load failed
+```
+## Conclusion
+So, you just have learned how to create windows, add widgets and what to do with ResourceManagers in EGE engine. The next step will be *Adding Scene*.
