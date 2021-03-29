@@ -17,6 +17,9 @@ guiScreen->addWidget(make<EGE::SceneWidget>(*guiScreen, scene));
 No result will be visible as we didn't add any objects to scene.
 
 ## Adding Objects to Scene
+
+## TODO: it changed when part system came on!
+
 To add object to Scene, you must define an instance of SceneObject. We will use default SceneObject2D.
 Add this code to add object to scene:
 ```c++
