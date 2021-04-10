@@ -18,3 +18,13 @@ public:
     }
 };
 ```
+
+Now you can place some code to event handler:
+```
+if(event.button == sf::Mouse::Left)
+{
+    // Add new object.
+    auto scene = MyGameLoop::instance().scene;
+    scene->addNewObject<MyObject>(scene);
+}
+```
