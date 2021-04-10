@@ -1,9 +1,8 @@
 In this tutorial you will learn how to use SceneObject renderers as an alternative way to render objects.
 
-### `ObjectRenderer`s
 The SceneObject may have assigned the ObjectRenderer. It's an object which code can be shared between many objects. You must have exactly one renderer per SceneObject.
 
-### Textured Renderer
+# Textured Renderer
 The basic object renderer is a TexturedRenderer2D. It renders an object using specific texture. You can create and assign this renderer using this code:
 
 ```c++
@@ -29,7 +28,7 @@ renderer->center();
 sceneObject->setRenderer(renderer);
 ```
 
-### Custom Renderer
+# Custom Renderer
 In many ways, the one type of object will be rendered in one way. But if we want to share some renderer code, we can create our custom `ObjectRenderer`:
 ```c++
 class MyObjectRenderer : public EGE::ObjectRenderer
