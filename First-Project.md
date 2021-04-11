@@ -121,4 +121,4 @@ EGE/STDERR E: 000B EGE/resources: invalid FONT requested to be default: font.ttf
 EGE/STDERR C: 0001 EGE/gui: load failed
 ```
 ## Conclusion
-So, you just have learned how to create windows, add widgets and what to do with ResourceManagers in EGE engine. The next step will be *Adding Scene*.
+So, you just have learned how to create windows, add widgets and what to do with ResourceManagers in EGE engine. The next step will be [Adding Scene](https://github.com/hexagon-engine/ege/wiki/Adding-Scene-and-Objects).
