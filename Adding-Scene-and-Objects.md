@@ -1,4 +1,4 @@
-I assume that you have read the [First Project](https://github.com/hexagon-engine/ege/wiki/First-Project) tutorial and know the basics. In this tutorial you will learn how to define scene and add objects to it. The next important thing is creating custom `EventHandlers` to handle e.g keyboard events.  
+I assume that you have read the [First Project](https://github.com/hexagon-engine/ege/wiki/First-Project) tutorial and know the basics. In this tutorial you will learn how to define scene and add objects to it.
 
 You will need additional header for this to work:
 ```c++
@@ -17,7 +17,7 @@ guiScreen->addNewWidget<EGE::SceneWidget>(scene);
 No result will be visible as we didn't add any objects to scene.
 
 ## Custom GameLoop
-In many situations, placing everything in main() function is bad. For example, if we have very big amount of resources that we can't load at once. Fortunately, there is a way to handle loading in a better way. Just inherit from GUIGameLoop and override load() function:
+In many situations, placing everything in main() function is bad. For example, if we have very big amount of resources that we can't load at once. There is a way to handle loading in a better way. Just inherit from GUIGameLoop and override load() function:
 ```c++
 class MyGameLoop : public EGE::GUIGameLoop
 {
@@ -78,86 +78,53 @@ int main(int argc, char* argv[])
 }
 ```
 
-Creating new object directly may lead to crashes and **will be disabled in future versions of engine**
+Creating second singleton object directly may lead to crashes and **will be disabled in future versions of engine**
 
-## Adding Objects to Scene
-To create a new object, you will need:
-* An unique Type ID (can be arbitrary name)
-* 
+## Defining an Object
+To define a new object, you will need an unique Type ID. Type IDs are unique IDs that clearly identifies the object class. This means that you can create a new instance of an object using only Type ID. It's useful when making client-server applications, like multiplayer games.
 
-## Adding Camera
-If you look at log, you can see a warning like
-```
-EGE/STDERR W: 000F EGE/scene: Scene2D: no camera set, defaulting to {[0,0] 0x 0dg} transform.
-```
-This means that you do not have a camera assigned to scene (wow). The engine then tries to render something based on default view. You can customize view using `CameraObject2D` object. That object is also a SceneObject; it must be added to Scene to be used as camera. Example code:
-
-```c++
-auto camera = make<EGE::CameraObject2D>(scene);
-camera->setScalingMode(EGE::ScalingMode::Fit);
-camera->setSize({100.0, 100.0});
-scene->addObject(camera);
-scene->setCamera(camera);
-```
-
-That code sets camera that is centered on (10, 10) and is zoomed 10x, what means that all objects are 10x bigger. The important thing is *scaling mode*. It determines in which way the camera will setup its view. There are following scaling modes:
-* **None** - the camera is positioned using left top corner of window, the 1px on scene is equivalent to 1px on screen (until you add zoom)
-* **Centered** -  the camera is positioned using center of window, the 1px on scene is equivalent to 1px on screen (until you add zoom)
-* **Fit** - the camera is scaled so that the camera view covers the maximum area of screen. You must set the size of camera, using `CameraObject::setSize()`. The proportions are kept.
-* **XLocked** - the camera is scaled to cover some specific amount of X area, defined by `CameraObject::setFOV()`. It's like *Fit*, but only in X coordinate. The proportions are kept.
-* **YLocked** - the camera is scaled to cover some specific amount of Y area, defined by `CameraObject::setFOV()`. It's like *Fit*, but only in Y coordinate. The proportions are kept.
-* **Scaled** - the camera view area is manually specified by `CameraObject::setSize()`. The proportions aren't kept.
-
-![Comparison of EGE::CameraObject scaling modes](https://github.com/hexagon-engine/ege/blob/master/docs/camera_scaling_modes.png)  
-In our example, the camera view covers the 100x100 scene area, that will be displayed in the biggest size that will fit on the screen.  
-Note that the zoom is applied AFTER applying scaling modes, so the zoom will change camera view dimensions even if explicitly set, e.g if you set ScalingMode::Scaled, size to (100, 100) and zoom to (10), the actual view size will be (10, 10) in scene coordinates.
+## Spawning an Object
+To spawn an object with specified type, you will need 
 
 ## Creating Custom Objects
 Almost always you want to add some custom properties to SceneObjects. For example, you may want to add some collisions or animations. The good practice is to create a separate class for each object type and setup the object in `onInit` function.
 
-### Note about Type IDs
-Type IDs are unique IDs that clearly identifies the object class. So you should be able to create that specific type of object basing only on Type ID. It's used when making client-server applications - multiplayer games. You have a registry which stores Type ID to class mappings. More in (Making Multiplayer Games...).
+To add an object, you must first define it. There are 2 ways to do that:
+* Part system (see [Creating Objects with Parts](https://github.com/hexagon-engine/ege/wiki/Creating-Objects-with-Parts))
+* Custom class (described now)
 
 ### Custom SceneObject
-To create a simple own custom object, you should just inherit from specific SceneObject type:
+To create a simple own custom object, you should just inherit from specific `SceneObject` type and add an `EGE_SCENEOBJECT` macro on top of the object. This example creates a new `MyObject`, which randomizes position when added to the scene (**For randomizing, you will need an `<ege/util.h>` header included**).
 
 ```c++
 class MyObject : public EGE::SceneObject2D
 {
 public:
     EGE_SCENEOBJECT("MyObject");
-    MyObject(EGE::Scene& scene);
+
+    MyObject(EGE::Scene& scene)
+    : EGE::SceneObject2D(scene) {}
+
+    virtual void onInit() override;
 };
 
-MyObject::MyObject(EGE::Scene& scene)
-: EGE::SceneObject2D(scene)
+void MyObject::onInit()
 {
     // Randomize position
     setPosition({EGE::Random::fastRandom().nextDoubleRanged(-50, 50),
                  EGE::Random::fastRandom().nextDoubleRanged(-50, 50)});
 }
 ```
-The code creates a new `MyObject` which has type ID: `MyObject`. Also, an initial position of the object is randomized.
 
-Now, we can use that template to create some identical (or based on oneself) objects:
+Now, we can use that simple code to create some identical objects in randomized positions:
 
 ```c++
 for(int i = 0; i < 5; i++)
-    scene->addNewObject<MyObject>();
+    scene->addObject(make<MyObject>());
 ```
 
 You should see some small cyan rectangles on the screen. The object is still not rendered as we didn't specify how it should do that.
 We will learn that in the next article.
-
-### Update
-(...)
-### Custom render
-(...)
-### moveTo
-(...)
-
-The example code add a new instance of `MyObject` if an user clicks the screen using left mouse button (wow, you wouldn't guess)  
-You can see [that file](https://github.com/hexagon-engine/ege/blob/master/ege/event/SystemEventHandler.h) to see all event handlers. They correspond to SFML events, so if you were dealing with SFML you should be able to do it :).
 
 ## Final result
 So we have an object and we can add new object using mouse. The code (if someone wants):
@@ -286,4 +253,4 @@ int main(int argc, char* argv[])
 }
 ```
 ## Conclusion
-After this chapter you should now everything about creating objects and renderers. The next article is [Creating Objects with Parts](https://github.com/hexagon-engine/ege/wiki/Creating-Objects-with-Parts)
+After this chapter you should now everything about creating objects and renderers. The next article is [Creating Objects with Parts](https://github.com/hexagon-engine/ege/wiki/Creating-Objects-with-Parts).
