@@ -81,20 +81,18 @@ int main(int argc, char* argv[])
     auto guiScreen = make<EGE::GUIScreen>(gameLoop);
 
     // Create a label.
-    auto label = make<EGE::Label>(*guiScreen);
+    auto label = guiScreen->addNewWidget<EGE::Label>();
     label->setString("Hello world!");
     label->setPosition({10.0, 10.0});
-    guiScreen->addWidget(label);
 
     // Create a button that will close the app.
-    auto button = make<EGE::Button>(*guiScreen);
+    auto button = guiScreen->addNewWidget<EGE::Button>();
     button->setLabel("Close");
     button->setSize({100.0, 40.0});
     button->setPosition({10.0, 50.0});
     button->setCallback([&gameLoop]() {
         gameLoop.exit();
     });
-    guiScreen->addWidget(button);
 
     // Open a new GUI Screen on Game Loop.
     gameLoop.setCurrentGUIScreen(guiScreen);
