@@ -213,7 +213,6 @@ public:
     EGE::SharedPtr<EGE::Scene2D> scene;
 };
 
-// ^GUIGameLoop::load()
 EGE::EventResult MyGameLoop::load()
 {
     openWindow(sf::VideoMode(300, 300), "My Second Window!");
@@ -228,12 +227,11 @@ EGE::EventResult MyGameLoop::load()
 
     // Create new Scene.
     scene = make<EGE::Scene2D>(this);
-    if(!scene->getRegistry().loadFromFile("objects.json"))
-        return EGE::EventResult::Failure;
+    scene->getRegistry().addType2D<MyObject>();
 
     // Add some objects.
     for(int i = 0; i < 5; i++)
-        scene->addNewObject("MyObject");
+        scene->addNewObject<MyObject>();
 
     //// GUI ////
     auto guiScreen = make<EGE::GUIScreen>(*this);
@@ -250,7 +248,6 @@ EGE::EventResult MyGameLoop::load()
     setBackgroundColor(sf::Color(127, 127, 127));
     return EGE::EventResult::Success;
 }
-
 // main function
 int main(int argc, char* argv[])
 {
