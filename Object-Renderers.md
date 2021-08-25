@@ -1,3 +1,5 @@
+THIS IS DEPRECATED!
+
 In this tutorial you will learn how to use SceneObject renderers as an alternative way to render objects.
 
 The SceneObject may have assigned the ObjectRenderer. It's an object which code can be shared between many objects. You must have exactly one renderer per SceneObject.
